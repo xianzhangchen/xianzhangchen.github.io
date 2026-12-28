@@ -205,7 +205,7 @@ def about():
     p = PROFILE
     socials = ''.join(f'<li><a href="{esc(p[key])}" aria-label="{label}" title="{label}"><img src="/assets/icons/{icon}.svg" alt="" aria-hidden="true" width="28" height="28"></a></li>' for key, label, icon in [('scholar', 'Google Scholar', 'google-scholar'), ('orcid', 'ORCID', 'orcid'), ('researchgate', 'ResearchGate', 'researchgate'), ('github', 'GitHub', 'github')])
     interests = ', '.join(p['interests'])
-    body = f'''<section class="profile-card" aria-labelledby="profile-name"><img class="profile-avatar" src="/img/xc_pics.jpg" width="1024" height="1432" alt="Portrait of {esc(p['name'])}">
+    body = f'''<section class="profile-card" aria-labelledby="profile-name"><img class="profile-avatar" src="/img/xc_pics.jpg" width="597" height="833" alt="Portrait of {esc(p['name'])}">
 <ul class="profile-social" aria-label="Academic profiles">{socials}</ul><h1 class="profile-name" id="profile-name">{esc(p['short_name'].upper())}</h1>
 <p class="profile-position">{esc(p['role'])}, {esc(p['affiliation_short'])}</p>
 <p class="profile-detail"><strong class="label">Research interests:</strong> {esc(interests)}</p>
