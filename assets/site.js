@@ -4,6 +4,7 @@
 
   var THEME_KEY = 'academic-site-theme';
   var THEMES = {
+    'edge': 'Amber & Blue',
     'academic': 'Academic',
     'github': 'GitHub',
     'teal-gold': 'Teal & Gold',
@@ -18,7 +19,7 @@
 
   function defaultTheme() {
     var configured = document.documentElement.getAttribute('data-default-theme');
-    return isTheme(configured) ? configured : 'github';
+    return isTheme(configured) ? configured : 'edge';
   }
 
   function readTheme() {
@@ -79,7 +80,7 @@
     var nav = document.getElementById('site-nav');
     if (!header || !toggle || !nav) return;
 
-    var mobile = window.matchMedia('(max-width: 800px)');
+    var mobile = window.matchMedia('(max-width: 1010px)');
 
     function isOpen() {
       return toggle.getAttribute('aria-expanded') === 'true';
@@ -194,80 +195,36 @@
     schedule();
   }
 
-  function normalize(value) {
-    var text = String(value || '').toLowerCase();
-    if (text.normalize) text = text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
-    return text.replace(/\s+/g, ' ').trim();
-  }
-
-  function initPublicationFilters() {
-    var search = document.getElementById('publication-search');
-    var year = document.getElementById('publication-year');
-    if (!search && !year) return;
-
-    var groups = Array.from(document.querySelectorAll('.publication-group[data-year]'));
-    var count = document.getElementById('publication-count');
-    var empty = document.getElementById('publication-empty');
-    var publications = groups.map(function (group) {
-      return {
-        element: group,
-        year: group.getAttribute('data-year'),
-        items: Array.from(group.querySelectorAll('.publication-item')).map(function (item) {
-          return {
-            element: item,
-            search: normalize((item.getAttribute('data-search') || '') + ' ' + item.textContent)
-          };
-        })
-      };
+  function initDisplay() {
+    const root = document.documentElement;
+    const theme = document.querySelector('.night');
+    function night(active) {
+      root.dataset.mode = active ? 'dark' : 'light';
+      theme.setAttribute('aria-pressed', String(active));
+    }
+    night(root.dataset.mode === 'dark');
+    theme.addEventListener('click', () => {
+      night(root.dataset.mode !== 'dark');
+      try { localStorage.setItem('xz-mode', root.dataset.mode); } catch (error) {}
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'xz-mode') night(event.newValue === 'dark');
     });
 
-    if (count) {
-      count.setAttribute('role', 'status');
-      count.setAttribute('aria-live', 'polite');
-      count.setAttribute('aria-atomic', 'true');
+    const lang = document.querySelector('.lang[data-pair="1"]');
+    if (lang) {
+      const dest = lang.getAttribute('href');
+      const sync = () => { lang.href = dest + location.search + location.hash; };
+      sync();
+      window.addEventListener('hashchange', sync);
     }
-
-    function filter() {
-      var words = normalize(search && search.value).split(' ').filter(Boolean);
-      var selectedYear = year ? year.value : '';
-      var visible = 0;
-
-      publications.forEach(function (group) {
-        var yearMatches = !selectedYear || selectedYear === 'all' || selectedYear === group.year;
-        var groupVisible = 0;
-        group.items.forEach(function (item) {
-          var matches = yearMatches && words.every(function (word) {
-            return item.search.indexOf(word) !== -1;
-          });
-          item.element.hidden = !matches;
-          if (matches) groupVisible += 1;
-        });
-        group.element.hidden = groupVisible === 0;
-        visible += groupVisible;
-      });
-
-      if (count) {
-        var message = visible + ' publication' + (visible === 1 ? '' : 's');
-        if (words.length || (selectedYear && selectedYear !== 'all')) message += ' found';
-        if (count.textContent !== message) count.textContent = message;
-      }
-      if (empty) empty.hidden = visible !== 0;
-    }
-
-    if (search) search.addEventListener('input', filter);
-    if (year) year.addEventListener('change', filter);
-    // Preserve browser-restored form values when returning to the list.
-    window.addEventListener('pageshow', filter);
-    filter();
-    // Do not expose controls that cannot filter when scripting is unavailable.
-    document.documentElement.classList.add('publication-filters-ready');
   }
 
   function init() {
     initThemes();
     initNavigation();
     initBanner();
-    initPublicationFilters();
+    initDisplay();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

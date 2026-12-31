@@ -162,27 +162,5 @@
       "src": "",
       "alt": ""
     }
-  },
-  {
-    "slug": "am-sc-literature",
-    "title": "Altermagnetism and Superconductor hybrid references",
-    "date": "2026-10-13",
-    "category": "Scientific Tools",
-    "tags": [
-      "交错磁",
-      "超导",
-      "文献整理"
-    ],
-    "language": "zh-CN",
-    "excerpt": "按 Josephson 结、Andreev 反射、实验、热电、近邻与拓扑平台等主题整理 58 条 AM–SC 文献，保留期刊信息、结构简述及原文入口。",
-    "status": "published",
-    "content": "content/articles/am-sc-literature.html",
-    "url": "posts/AM_SC_Literatures.html",
-    "updated": "2026-10-26",
-    "cover": {
-      "enabled": true,
-      "src": "",
-      "alt": ""
-    }
   }
 ]

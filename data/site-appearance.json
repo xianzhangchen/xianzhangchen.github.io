@@ -1,6 +1,18 @@
 {
-  "default_theme": "github",
+  "default_theme": "edge",
   "themes": [
+    {
+      "id": "edge",
+      "name": "Amber & Blue",
+      "description": "柔蓝、橘黄与深蓝墨色",
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#ffffff",
+        "text": "#182f4c",
+        "accent": "#316ca9",
+        "highlight": "#f6a52c"
+      }
+    },
     {
       "id": "academic",
       "name": "Academic",

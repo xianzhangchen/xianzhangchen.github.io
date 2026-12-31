@@ -2,6 +2,8 @@
   {
     "date": "2026",
     "title": "Altermagnetic Proximity Effect published in Physical Review Letters",
+    "title_zh": "交错磁近邻效应研究发表于《物理评论快报》",
+    "summary_zh": "我们合作研究了交错磁性如何通过近邻耦合传递至相邻材料。论文发表于 Phys. Rev. Lett. 136, 186702 (2026)。",
     "summary": "Our collaborative work on the altermagnetic proximity effect appeared in Phys. Rev. Lett. 136, 186702 (2026).",
     "url": "/publications.html#zhu2026proximity",
     "image": ""
@@ -9,6 +11,8 @@
   {
     "date": "2026",
     "title": "Magnetoelectric coupling in perovskite altermagnets",
+    "title_zh": "钙钛矿交错磁体中的磁电耦合",
+    "summary_zh": "我们合作研究了对称性驱动的非常规磁电耦合，考察了这一效应从三维块体到二维极限的变化。论文发表于 Advanced Science, e00004 (2026)。",
     "summary": "Our collaborative study of symmetry-driven magnetoelectric coupling appeared in Advanced Science, e00004 (2026).",
     "url": "/publications.html#cui2026symmetry",
     "image": ""
@@ -16,6 +20,8 @@
   {
     "date": "2026",
     "title": "New preprint on gate-switchable topological transport",
+    "title_zh": "栅压调控拓扑输运的预印本发布",
+    "summary_zh": "我们在预印本 arXiv:2603.06487 中研究了如何利用自旋、能谷与动量的锁定，在交错磁体中切换螺旋型与手性边缘输运。",
     "summary": "Our preprint investigates helical and chiral topological transport in altermagnets with spin-valley-momentum locking (arXiv:2603.06487).",
     "url": "/publications.html#chen2026altermagnets",
     "image": ""
@@ -23,6 +29,8 @@
   {
     "date": "2025-12",
     "title": "Research Assistant Professor at IDT and EIT, Ningbo",
+    "title_zh": "在 IDT 与宁波东方理工大学任 Research Assistant Professor",
+    "summary_zh": "我在 Ningbo Institute of Digital Twin 与宁波东方理工大学任职，继续在周通教授课题组开展研究。",
     "summary": "I started as a Research Assistant Professor at the Ningbo Institute of Digital Twin and Eastern Institute of Technology, Ningbo, continuing my research in Prof. Tong Zhou's group.",
     "url": "/about.html",
     "image": ""
@@ -30,6 +38,8 @@
   {
     "date": "2025-11-10",
     "title": "Postdoctoral final dissertation defense",
+    "title_zh": "通过博士后出站答辩",
+    "summary_zh": "我完成了博士后研究工作，并顺利通过出站答辩。",
     "summary": "I successfully passed my postdoctoral final dissertation defense.",
     "url": "/about.html",
     "image": "/img/news/Nov2025/img1.png"
@@ -37,6 +47,8 @@
   {
     "date": "2025-06-05",
     "title": "Electrically switchable quantum anomalous and spin Hall states",
+    "title_zh": "电场调控量子反常霍尔态与量子自旋霍尔态",
+    "summary_zh": "我们研究了两种量子霍尔态如何在具有非狄拉克能带的蜂窝晶格中共存，以及如何用电场调控它们。论文发表于 Physical Review B。",
     "summary": "Our work on coexisting and electrically tunable quantum anomalous and quantum spin Hall states in honeycomb lattices with non-Dirac bands was published in Physical Review B.",
     "url": "/publications.html#wu2025hall",
     "image": "/img/news/Jun2025/prb_0605_2025.png"
@@ -44,6 +56,8 @@
   {
     "date": "2023-12-13",
     "title": "Postdoctoral proposal dissertation defense",
+    "title_zh": "通过博士后开题答辩",
+    "summary_zh": "我汇报了博士后研究计划，并顺利通过开题答辩。",
     "summary": "I successfully passed my postdoctoral proposal dissertation defense.",
     "url": "/about.html",
     "image": "/img/news/Dec2023/img1.png"
@@ -51,6 +65,8 @@
   {
     "date": "2023-09-26",
     "title": "Postdoctoral research at EIAS, Ningbo",
+    "title_zh": "在东方理工高等研究院开始博士后研究",
+    "summary_zh": "2023 年 9 月，我加入周通教授课题组，在宁波开展凝聚态理论方向的博士后研究。",
     "summary": "I started my postdoctoral research in Prof. Tong Zhou's group in Ningbo in September 2023.",
     "url": "/about.html",
     "image": ""
@@ -58,6 +74,8 @@
   {
     "date": "2023-06-16",
     "title": "Ph.D. from Lanzhou University",
+    "title_zh": "获兰州大学博士学位",
+    "summary_zh": "2023 年 6 月，我在兰州大学获得理论物理博士学位。",
     "summary": "I received my Ph.D. from Lanzhou University in June 2023.",
     "url": "/about.html",
     "image": ""

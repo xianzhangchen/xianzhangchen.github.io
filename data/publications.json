@@ -1,6 +1,8 @@
 [
   {
     "id": "chen2026altermagnets",
+    "fig1_alt": "Weyl valleys, helical edge modes and the two gate-selected chiral states in an altermagnet.",
+    "fig1_alt_zh": "交错磁体中的外尔点、螺旋边缘态与栅压选择的两种手性边缘态。",
     "title": "Altermagnets Enable Gate-Switchable Helical and Chiral Topological Transport with Spin-Valley-Momentum-Locked Dual Protection",
     "authors": [
       "X.-Z. Chen",
@@ -24,7 +26,11 @@
     "summary": "Gate-switchable helical and chiral topological transport in altermagnets with spin-valley-momentum locking.",
     "image": "",
     "contribution": "",
-    "number": 3
+    "number": 3,
+    "short": "Switching edge transport with a gate",
+    "short_zh": "栅压切换拓扑边缘输运",
+    "finding": "Our calculations predict that a gate can remove one of two counterpropagating edge channels in an altermagnet. Reversing gate polarity selects the opposite spin and valley.",
+    "finding_zh": "我们预言，栅压可以关闭交错磁体中两个反向传播的边缘通道之一。反转栅压极性，可以切换透射电子的自旋与能谷极化。"
   },
   {
     "id": "zhu2025transistor",
@@ -79,6 +85,8 @@
   },
   {
     "id": "zhu2026proximity",
+    "fig1_alt": "Altermagnetic proximity effect and spin splitting of the bands in the nonmagnetic layer.",
+    "fig1_alt_zh": "交错磁近邻效应及非磁层能带的自旋劈裂。",
     "title": "Altermagnetic Proximity Effect",
     "authors": [
       "Ziye Zhu",
@@ -97,11 +105,16 @@
     "url": "https://doi.org/10.1103/kqy8-myz1",
     "pdf": "/attaches/publications/2026-PRL-ZYZ.pdf",
     "code": "",
-    "selected": false,
+    "selected": true,
     "summary": "Altermagnetism and its transfer through proximity coupling.",
     "image": "",
     "contribution": "Model discussion and manuscript review.",
-    "number": 9
+    "number": 9,
+    "short": "Altermagnetic proximity effect",
+    "short_zh": "交错磁近邻效应",
+    "finding": "Our calculations show that a nonmagnetic PbO layer can acquire momentum-dependent spin splitting from neighboring V₂Se₂O. The strength of the effect depends on the spacing between layers.",
+    "finding_zh": "合作研究表明，邻近交错磁体 V₂Se₂O 的非磁性 PbO 层可以获得随动量交替变化的自旋劈裂，且这一效应可通过层间距调节。",
+    "contribution_zh": "参与模型讨论和稿件审阅。"
   },
   {
     "id": "cui2026symmetry",
@@ -158,6 +171,10 @@
   },
   {
     "id": "chen2023sgm",
+    "fig1_alt": "Honeycomb lattice of an armchair graphene ribbon and the boundaries of a smooth constriction.",
+    "fig1_alt_zh": "扶手椅型石墨烯纳米带的蜂窝晶格与平滑收缩口边界。",
+    "image_alt": "A scanning gate tip perturbs a graphene constriction.",
+    "image_alt_zh": "扫描栅探针在石墨烯收缩口上方施加局域势。",
     "title": "Scanning gate microscopy in graphene nanostructures",
     "authors": [
       "X.-Z. Chen",
@@ -175,9 +192,14 @@
     "code": "",
     "selected": true,
     "summary": "Theory and numerical modeling of scanning gate microscopy in graphene nanostructures.",
-    "image": "/img/publication/selection/2023-PRB-SGM.png",
+    "image": "/img/publication/selection/2023-PRB-SGM-display.png",
     "contribution": "Analytical derivation, numerical calculations and analysis, figures, and manuscript development.",
-    "number": 6
+    "number": 6,
+    "short": "Scanning gate microscopy in graphene",
+    "short_zh": "石墨烯纳米结构中的扫描栅显微术",
+    "finding": "How does a weak probe change conductance? On a quantized plateau, the leading response is quadratic in the tip potential. Numerical transport calculations confirm the scattering theory prediction.",
+    "finding_zh": "弱探针如何改变电导？在量子化平台上，电导响应以探针势的二次项为主。数值输运计算验证了散射理论的预言。",
+    "contribution_zh": "解析推导、数值计算与分析、制图及论文撰写。"
   },
   {
     "id": "chen2023spectra",
@@ -228,6 +250,12 @@
   },
   {
     "id": "zhang2020scars",
+    "image_viewbox": "65 0 1420 1157",
+    "image_size": [2367, 1157],
+    "fig1_alt": "Graphene cavity, measurement circuit, atomic force micrograph and longitudinal and Hall resistances.",
+    "fig1_alt_zh": "石墨烯腔测量电路、原子力显微图、纵向电阻和霍尔电阻。",
+    "image_alt": "Graphene cavity and conductance maps from experiment and simulation.",
+    "image_alt_zh": "石墨烯腔及实验与模拟的电导图。",
     "title": "Transport signatures of relativistic quantum scars in a graphene cavity",
     "authors": [
       "Guan-Qun Zhang",
@@ -252,7 +280,12 @@
     "image": "/img/publication/selection/2020-PRB-transport.png",
     "contribution": "Co-first author; numerical simulations, analysis of experimental results, and supplementary material writing.",
     "number": 3,
-    "supplement": "/attaches/publications/2020-PRB-GQZ-SM.pdf"
+    "supplement": "/attaches/publications/2020-PRB-GQZ-SM.pdf",
+    "short": "Quantum scars in a graphene cavity",
+    "short_zh": "石墨烯腔中的相对论量子疤痕",
+    "finding": "Graphene cavities show distinctive conductance patterns as gate voltage and magnetic field vary. Calculated wave functions connect straight conductance contours to a chain of quantum scars.",
+    "finding_zh": "调节栅压与磁场时，石墨烯腔的电导呈现独特的等值线。计算得到的波函数揭示了直线型等值线与链状量子疤痕之间的联系。",
+    "contribution_zh": "共同第一作者，负责数值模拟、实验结果分析和补充材料撰写。"
   },
   {
     "id": "liu2019entropy",

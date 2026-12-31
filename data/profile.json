@@ -5,6 +5,7 @@
   "short_name": "X.-Z. Chen",
   "role": "Research Assistant Professor",
   "affiliation": "Ningbo Institute of Digital Twin & Eastern Institute of Technology, Ningbo",
+  "affiliation_zh": "Ningbo Institute of Digital Twin / 宁波东方理工大学",
   "affiliation_short": "IDT & EIT, Ningbo",
   "city": "Ningbo, China",
   "email": "xzchen@idt.eitech.edu.cn",
@@ -18,37 +19,50 @@
   "group": "https://www.zhouphy.com/",
   "updated": "2026-10-26",
   "intro": "I study quantum transport and topological quantum devices, with a focus on Majorana modes, magnetic textures, and altermagnets. My research combines analytical modeling with numerical simulations to connect microscopic electronic structure, topology, and experimentally accessible transport signals. My earlier work examined scanning gate microscopy, quantum scars, and many-body spectral statistics in graphene nanostructures.",
+  "intro_zh": "我研究量子输运与拓扑量子器件，关注马约拉纳零模、磁性织构与交错磁体。我结合解析模型与数值模拟，探索微观电子结构和拓扑性质如何影响实验可测的输运信号。此前，我主要研究石墨烯纳米结构中的扫描栅显微技术、量子疤痕与多体能谱统计。",
   "interests": ["Majorana", "Altermagnet", "Quantum Transport", "Mesoscopic Physics"],
   "research": [
     {
-      "title": "Altermagnets and topological transport",
-      "summary": "Gate control, proximity effects, and spin-dependent transport in altermagnetic systems.",
-      "href": "/publications.html#chen2026altermagnets"
+      "title": "Altermagnetic edge transport",
+      "anchor": "altermagnets",
+      "zh": "交错磁拓扑边缘输运",
+      "question": "Can a gate switch helical transport to chiral transport?",
+      "question_zh": "栅压能否让螺旋边缘态变成手性边缘态？"
     },
     {
-      "title": "Majorana modes and quantum devices",
-      "summary": "Topological superconductivity and magnetic platforms for controlling Majorana modes.",
-      "href": "/publications.html#huang2025braiding"
+      "title": "Majorana qubits",
+      "anchor": "superconductivity",
+      "zh": "马约拉纳拓扑量子比特",
+      "question": "How can a junction protect Majorana modes during braiding?",
+      "question_zh": "编织过程中，如何通过结的设计保护马约拉纳零模？"
     },
     {
-      "title": "Graphene and mesoscopic physics",
-      "summary": "Scanning gate microscopy, quantum scars, and the interplay of interactions and spectral statistics.",
-      "href": "/publications.html#chen2023sgm"
+      "title": "Scanning a graphene QPC",
+      "anchor": "graphene",
+      "zh": "石墨烯量子点接触的扫描栅成像",
+      "question": "What does a scanning gate resolve at a constriction?",
+      "question_zh": "扫描栅探针能在石墨烯收缩口分辨出什么？"
     }
   ],
   "education": [
     {
       "title": "Ph.D. in Theoretical Physics",
+      "title_zh": "理论物理博士",
+      "institution_zh": "兰州大学",
       "institution": "Lanzhou University, Lanzhou, China",
       "period": "2016.09 - 2023.06"
     },
     {
       "title": "Joint Ph.D. training in Condensed Matter Physics",
+      "title_zh": "凝聚态物理联合培养博士",
+      "institution_zh": "斯特拉斯堡大学",
       "institution": "University of Strasbourg, Strasbourg, France",
       "period": "2020.12 - 2022.11"
     },
     {
       "title": "Bachelor in Theoretical Physics",
+      "title_zh": "理论物理本科",
+      "institution_zh": "兰州大学",
       "institution": "Lanzhou University, Lanzhou, China",
       "period": "2012 - 2016"
     }
@@ -56,11 +70,15 @@
   "employment": [
     {
       "title": "Research Assistant Professor",
+      "title_zh": "Research Assistant Professor",
+      "institution_zh": "Ningbo Institute of Digital Twin / 宁波东方理工大学",
       "institution": "Ningbo Institute of Digital Twin & Eastern Institute of Technology, Ningbo",
       "period": "2025.12 - Present"
     },
     {
       "title": "Postdoctoral Researcher in Condensed Matter Theory",
+      "title_zh": "凝聚态理论博士后",
+      "institution_zh": "东方理工高等研究院 / 宁波东方理工大学",
       "institution": "Eastern Institute for Advanced Study (EIAS), Eastern Institute of Technology, Ningbo",
       "period": "2023.09 - 2025.11"
     }
@@ -69,7 +87,8 @@
     "en": "/XC-EN-CV/XC-EN-CV.pdf",
     "zh": "/XC-CN-CV/XC-CN-CV.pdf"
   },
-  "intro_short": "I study quantum transport and topological devices, focusing on Majorana modes, magnetic textures and altermagnets. My work connects microscopic models with experimentally accessible transport signatures.",
+  "intro_short": "I study how electrons move through materials and nanoscale devices. I use theory and numerical simulations to connect microscopic mechanisms to measurable signals.",
+  "intro_short_zh": "我研究电子如何在材料和纳米器件中运动。通过理论建模与数值模拟，我把微观机制与实验可测的信号联系起来，探索调控电子输运的新方法。",
   "resources": [
     {
       "title": "arXiv · Condensed matter",
@@ -85,7 +104,7 @@
     }
   ],
   "home_banner": {
-    "enabled": true,
+    "enabled": false,
     "src": "/img/research/quantum-materials-banner-v1.jpg",
     "alt": "AI-generated conceptual photograph of a quantum-materials chip, gold contacts and low-temperature measurement hardware.",
     "mode": "fixed",
