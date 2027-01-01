@@ -7,6 +7,7 @@ Generated HTML, CSS, PDFs and images can be served by any static host.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 from html.parser import HTMLParser
 import json
@@ -76,7 +77,13 @@ def page(path, title, description, body, active="", language="en", canonical_pat
         extra_head += '<link rel="stylesheet" href="/assets/workflow.css">'
         extra_head += '<link rel="stylesheet" href="/assets/perspectives.css">'
         for script in ('workflow', 'am-scene', 'mzm-scene', 'sgm-scene', 'perspectives'):
-            extra_script += f'<script defer src="/assets/{script}.js"></script>'
+            src = f'assets/{script}.js'
+            # The scene scripts address nodes in the page's inline SVG. Keep
+            # each renderer in sync with its markup across cached deployments.
+            if script.endswith('-scene'):
+                code = (ROOT / src).read_text(encoding='utf-8')
+                src += '?v=' + hashlib.sha256(code.encode('utf-8')).hexdigest()[:10]
+            extra_script += f'<script defer src="/{src}"></script>'
     if schema is None:
         schema = {"@context": "https://schema.org", "@type": "WebPage", "name": title,
                   "description": description, "url": url,

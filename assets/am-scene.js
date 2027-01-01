@@ -15,7 +15,8 @@
     const scene = {
       alpha: valley('alpha'), beta: valley('beta'),
       far: el('beta-far'), near: el('beta-near'),
-      setting: el('setting'), count: el('count'), bias: el('bias'),
+      gate: el('gate-control'), symbols: [el('ground'), el('positive'), el('negative')],
+      count: el('count'), bias: el('bias'),
     };
     scenes.set(svg, scene);
     return scene;
@@ -32,7 +33,8 @@
     const s = scenes.get(svg) || bind(svg);
     if (step !== s.step) {
       s.step = step;
-      s.setting.textContent = ['0', '+0.4 eV', '−0.4 eV'][step];
+      s.gate.setAttribute('color', ['#466380', '#bd5b08', '#155faf'][step]);
+      s.symbols.forEach((symbol, i) => symbol.setAttribute('opacity', i === step ? 1 : 0));
       s.count.textContent = step === 0 ? '2' : '';
       select(s.alpha, step !== 1);
       select(s.beta, step !== 2);

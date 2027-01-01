@@ -2,8 +2,8 @@
 
 The paired cones are schematic valley spectra. The ribbon below uses the
 positive x direction of Fig. 1(b–d). G sums the in-gap two-terminal channels
-in Fig. 3, not the signed Hall conductivities. Model parameters in eV:
-M = 0.35, U_A = -U_B = U. No threshold is inferred from the sign of U alone.
+in Fig. 3, not the signed Hall conductivities. The gate symbol indicates
+polarity only. Both biased examples are beyond the topological transition.
 """
 
 from math import cos, pi, sin, sqrt
@@ -12,14 +12,14 @@ from math import cos, pi, sin, sqrt
 def steps(zh: bool):
     if zh:
         return [
-            ('螺旋边缘态', '自旋、能谷与动量锁定。每条边上的 α↓ 和 β↑ 模式反向传播。'),
-            ('栅控选择 β 谷', '施加正的子晶格交错势后，α 谷变为拓扑平庸态，仅留下 β↑ 手性通道，带隙内电导减半。'),
-            ('手性反转', '反转交错势后，α↓ 取代 β↑，传播方向和自旋随之翻转，电导仍为 e²/h。'),
+            ('螺旋边缘态', '栅极接地时，自旋、能谷与动量相互锁定。每条边上的 α↓ 和 β↑ 模式反向传播。'),
+            ('栅控选择 β 谷', '正栅压增大到超过临界值时，α 谷的边缘态消失，只剩下 β↑ 手性通道，带隙内电导减半。'),
+            ('手性反转', '将栅压反向后，α↓ 取代 β↑，自旋与传播方向同时翻转，电导仍为 e²/h。'),
         ]
     return [
-        ('Helical edge states', 'Spin, valley and momentum lock together. The α↓ and β↑ modes travel opposite ways on each edge.'),
-        ('Selecting the β valley', 'A positive staggered potential removes the α edge mode, leaving β↑ and halving the in-gap conductance.'),
-        ('Reversing chirality', 'Reversing the potential selects α↓. Spin and propagation reverse while conductance stays at e²/h.'),
+        ('Helical edge states', 'With the gate grounded, the spin–valley locked modes α↓ and β↑ travel opposite ways on each edge.'),
+        ('Selecting the β valley', 'Above a positive gate threshold, only the chiral β↑ channel remains. The in-gap conductance halves.'),
+        ('Reversing chirality', 'Reversing the gate polarity selects α↓. Spin and propagation reverse while conductance stays at e²/h.'),
     ]
 
 
@@ -37,6 +37,9 @@ def _materials():
         'gate': '#895324 #df9b43 #ffda82 #bc741e #ffd270 #9f621f',
         'glass': '#4d7eae #c9e8ff #6ba2d5 #c7edff #6399ca #3c6494',
         'film': '#1b4276 #4787c4 #2d5990 #6ba1dc #204f88',
+        'gate-end': '#965a1d #c68433 #ffca64 #b8731c #874717',
+        'glass-end': '#345d88 #6294c4 #9ec8ec #588dbc #315482',
+        'film-end': '#153b68 #315b93 #517eb3 #244c81 #12345d',
         'contact': '#9ab5cd #e6f2fa #7b99b4 #d2e1f0 #f7fcff #b3c5dc #809fbc',
         'pad': '#eba534 #ffe1a4 #ffc55a #fff3bf #f2a433',
     }
@@ -107,13 +110,27 @@ def _valley(name, x, y, symbol, side):
 </g>'''
 
 
+# The visible rim runs from the front left through the front right to the
+# back right. Project the film, insulator, gate and bias trace identically.
+_PROJECTION = (1, .1, -.65, .93, 115, 129)
+
+
+def _point(x, y, depth):
+    a, b, c, d, tx, ty = _PROJECTION
+    return f'{a*x + c*y + tx:g} {b*x + d*y + ty + depth:g}'
+
+
+def _rim(depth):
+    return [_point(x, y, depth) for x, y in ((0, 140), (500, 140), (500, 0))]
+
+
 def _layer(z, height, kind):
-    """Vertical cut faces of the projected 500 × 140 ribbon and bottom gate."""
+    left, corner, right = _rim(z)
+    base_left, base_corner, base_right = _rim(z + height)
     return f'''
-<g transform="translate(0 {z})" fill="url(#am-{kind})" stroke="#fff" stroke-opacity=".62" stroke-width=".75">
- <path d="M115 129l-91 130.2v{height}l91-130.2Z"/>
- <path d="M24 259.2l500 50v{height}l-500-50Z"/>
- <path d="M115 129l-91 130.2v{height}l91-130.2Z" fill="#123f71" opacity=".36"/>
+<g stroke="#fff" stroke-opacity=".62" stroke-width=".75" stroke-linejoin="round">
+ <path d="M{left}L{corner} {base_corner} {base_left}Z" fill="url(#am-{kind})"/>
+ <path d="M{corner}L{right} {base_right} {base_corner}Z" fill="url(#am-{kind}-end)"/>
 </g>'''
 
 
@@ -182,10 +199,12 @@ def svg(zh: bool):
  <path d="M0 53H29M0 61H29M0 69H29M0 77H29M0 85H29" stroke="#976016" stroke-width="2" opacity=".46"/>
 </g>
 </defs>
-<path d="M118 163l496 50-85 133-495-50Z" fill="#183d70" opacity=".23" filter="url(#am-shadow)"/>
+<path d="M{_point(0, 0, 33)}L{' '.join(_rim(33))}Z" transform="translate(5 5)"
+ fill="#183d70" opacity=".23" filter="url(#am-shadow)"/>
 {_layer(25, 8, 'gate')}{_layer(9, 16, 'glass')}{_layer(0, 9, 'film')}
-<path id="am-bias" d="M24 288l500 50" stroke="#ffea99" stroke-width="4" opacity="0"/>
-<g transform="matrix(1 .1 -.65 .93 115 129)">
+<path id="am-bias" d="M{' '.join(_rim(29))}" fill="none" stroke="#ffea99"
+ stroke-width="3.5" stroke-linejoin="round" opacity="0"/>
+<g transform="matrix({' '.join(map(str, _PROJECTION))})">
  <rect width="500" height="140" fill="url(#am-field)" stroke="#6597c5" stroke-width="1.5"/>
  <rect x="45" y="3" width="410" height="134" fill="url(#am-lattice)" opacity=".75"/>
  <g id="am-alpha-flow">{_channel('alpha', 9, -1)}{_channel('alpha', 131, 1)}</g>
@@ -199,9 +218,17 @@ def svg(zh: bool):
 {_valley('alpha', 247, 73, 'α', -1)}
 {_valley('beta', 426, 90, 'β', 1)}
 <g fill="#214d76" font-size="31">
- <path d="M149 334V301" stroke="#5e7c99" stroke-width="1.7"/>
- <circle cx="149" cy="301" r="3.5" fill="#815224"/>
- <text id="am-u" x="149" y="365"><tspan font-style="italic">U</tspan> = <tspan id="am-setting">0</tspan></text>
+ <g id="am-gate-control" transform="translate({_point(125, 140, 29)})" color="#466380">
+  <path d="M0 0V31" stroke="currentColor" stroke-width="3"/>
+  <circle r="4.5" fill="currentColor" stroke="#fff" stroke-width="1.2"/>
+  <circle cy="50" r="21" fill="currentColor"/>
+  <g transform="translate(0 50)" stroke="white" stroke-linecap="round" fill="none">
+   <path id="am-ground" d="M0-12V-2M-12-2H12M-8 4H8M-4 10H4" stroke-width="3"/>
+   <path id="am-positive" d="M-10 0H10M0-10V10" stroke-width="4.5" opacity="0"/>
+   <path id="am-negative" d="M-10 0H10" stroke-width="4.5" opacity="0"/>
+  </g>
+  <text x="-48" y="59" font-style="italic">V<tspan dy="7" font-size="21">g</tspan></text>
+ </g>
  <text x="439" y="374"><tspan font-style="italic">G</tspan> = <tspan id="am-count">2</tspan><tspan font-style="italic">e²/h</tspan></text>
 </g>
 </svg>'''
