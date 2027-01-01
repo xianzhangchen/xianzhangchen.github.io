@@ -1,5 +1,34 @@
 [
   {
+    "id": "tu2026fusion",
+    "title": "Symmetry-Driven Electrical Control of Majorana Fusion and Braiding via Altermagnetism",
+    "authors": [
+      "Wei Tu",
+      "Richang Huang",
+      "Ziye Zhu",
+      "Xunkai Duan",
+      "Yongliang Hu",
+      "X.-Z. Chen",
+      "Wei Qin",
+      "Zhenyu Zhang",
+      "Tong Zhou"
+    ],
+    "year": 2026,
+    "status": "preprint",
+    "venue": "arXiv",
+    "citation": "arXiv:2612.06080",
+    "doi": "10.48550/arXiv.2612.06080",
+    "url": "https://arxiv.org/abs/2612.06080",
+    "pdf": "https://arxiv.org/pdf/2612.06080",
+    "code": "",
+    "selected": false,
+    "summary": "Local gates tune altermagnetic spin splitting in planar Josephson junctions to control the fusion and braiding of Majorana zero modes without an applied Zeeman field.",
+    "short_zh": "利用交错磁性电控马约拉纳零模的融合与编织",
+    "image": "",
+    "contribution": "",
+    "number": 4
+  },
+  {
     "id": "chen2026altermagnets",
     "fig1_alt": "Weyl valleys, helical edge modes and the two gate-selected chiral states in an altermagnet.",
     "fig1_alt_zh": "交错磁体中的外尔点、螺旋边缘态与栅压选择的两种手性边缘态。",
